@@ -22,6 +22,7 @@
     .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}.gallery figure{margin:0;background:var(--white);border:1px solid var(--line);padding:10px}.gallery img{display:block;width:100%;height:auto;background:#fff}.gallery figcaption{padding:12px 8px 8px;font-size:12px;color:var(--muted)}.gallery figcaption strong{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
     .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}.metric{background:var(--white);padding:20px}.metric strong{display:block;font:500 32px/1.1 var(--serif);color:var(--green);letter-spacing:-.03em}.metric span{display:block;color:var(--muted);font-size:11px;margin-top:7px}.table-wrap{overflow-x:auto;margin-top:26px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;background:var(--white)}th{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}th,td{padding:14px 16px;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}.method-card{background:var(--white);border:1px solid var(--line);padding:23px}.method-card h3{font:500 22px var(--serif);margin:0 0 10px}.method-card p{font-size:13px;color:var(--muted);margin:0}.formula{font:15px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);background:#fff0f6;padding:12px 14px;margin:13px 0;overflow-x:auto}.caveat{border-left:3px solid var(--orange);padding:2px 0 2px 18px;color:#5e6a66;font-size:13px;margin-top:27px}.challenge-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.challenge{border-top:1px solid var(--line);padding:17px 8px 0 0}.challenge b{display:block;font:500 20px var(--serif);margin-bottom:7px}.challenge span{font-size:12px;color:var(--muted)}
     @media(max-width:760px){.gallery{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.method-grid,.challenge-list{grid-template-columns:1fr}.table-wrap table{min-width:560px}}
+    .run-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.run-side{display:grid;gap:16px}.run-card{background:#fff;border:1px solid var(--line);padding:23px;border-radius:5px}.run-card h3{font:500 22px var(--serif);margin:0 0 9px}.run-card p,.run-card li{font-size:13px;color:var(--muted)}.run-card p{margin:8px 0}.run-card ol{padding-left:20px;margin:12px 0}.run-card li{padding:0 0 7px 3px}.run-card code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#702744;background:#fff0f6;padding:2px 4px;border-radius:3px}.run-card pre{overflow:auto;background:#30232a;color:#fff;padding:15px;border-radius:4px;line-height:1.65}.run-card pre code{background:none;color:#fff;padding:0;font-size:11px;white-space:pre}.run-card a{color:var(--green);font-weight:700}@media(max-width:760px){.run-layout{grid-template-columns:1fr}}
     .back-to-top{position:fixed;right:24px;bottom:24px;z-index:10;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-size:12px;font-weight:750;box-shadow:0 5px 18px rgba(75,28,49,.2);transition:transform .18s,background .18s}.back-to-top:hover{background:#84294f;transform:translateY(-2px)}
     @media(max-width:760px){.back-to-top{right:14px;bottom:14px;padding:11px 14px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
@@ -31,7 +32,7 @@
   <header>
     <nav class="nav wrap" aria-label="Main navigation">
       
-      <div class="navlinks"><a href="#approach">Approach</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#methods">Methods</a><a href="#team">Team</a><a class="navcta" href="https://github.com/vidhiiijainn/IMU_Rehab_Monitor" target="_blank" rel="noreferrer">Explore the repository <span class="arrow">↗</span></a></div>
+      <div class="navlinks"><a href="#approach">Approach</a><a href="#run-it">How to Run</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#methods">Methods</a><a href="#team">Team</a><a class="navcta" href="https://github.com/vidhiiijainn/IMU_Rehab_Monitor" target="_blank" rel="noreferrer">Explore the repository <span class="arrow">↗</span></a></div>
     </nav>
   </header>
   <main id="top">
@@ -90,6 +91,21 @@
         </div>
       </div>
     </section>
+    <section id="run-it" style="background:#fff8fb;padding:75px 0">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Getting started</div><h2>How to Run the Monitor</h2></div><p class="section-intro">The project is a Python desktop application for macOS. Follow the quick start below to install the dependencies, launch the dashboard, and connect the IM948 sensors.</p></div>
+        <div class="run-layout">
+          <article class="run-card run-install"><h3>1. Install the app</h3><p>Use macOS with Python 3.9 or newer. In Terminal, clone the repository and install its requirements:</p><pre><code>git clone https://github.com/vidhiiijainn/IMU_Rehab_Monitor.git ~/Downloads/rehab_monitor
+cd ~/Downloads/rehab_monitor
+python3 -m pip install --user --upgrade pip
+python3 -m pip install --user -r requirements.txt</code></pre><p>Then double-click <code>Start Rehab Monitor.command</code> and leave its Terminal window open, or launch from the project folder with <code>python3 app.py</code>.</p></article>
+          <div class="run-side">
+            <article class="run-card"><h3>2. Calibrate and record</h3><ol><li>Connect the IM948 sensors by USB/serial; the dashboard detects and reconnects them automatically.</li><li>Keep the sensors still for two seconds during gyroscope calibration.</li><li>Hold the arm straight in its neutral position and select <strong>Tare</strong>. Calibrate the digital twin with the arm straight.</li><li>Start a new set. Use <strong>Record</strong> and <strong>Stop</strong> to save a CSV in <code>recordings/</code>.</li></ol><p>Use the dashboard’s <strong>Count reps on</strong> selector to choose the sensor used for repetition counting.</p></article>
+            <article class="run-card"><h3>Try replay mode</h3><p>You can explore the dashboard without connected sensors by replaying a sample recording:</p><pre><code>python3 app.py --replay recordings/curl_normal.csv</code></pre><p>See the <a href="https://github.com/vidhiiijainn/IMU_Rehab_Monitor#im948-rehab-monitor" target="_blank" rel="noreferrer">project README</a> for launcher troubleshooting and additional options.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="results" style="padding-top:0">
       <div class="wrap">
         <div class="section-head"><div><div class="kicker">System Performance</div><h2>Real-time monitoring, from sensor stream to feedback.</h2></div><p class="section-intro">The system reads two IM948 sensors, tracks elbow movement, counts repetitions, and presents feedback through a live dashboard and digital twin.</p></div>
@@ -113,7 +129,6 @@
       <div class="wrap">
         <div class="section-head"><div><div class="kicker">Signal processing</div><h2>How the elbow angle is estimated.</h2></div><p class="section-intro">Using relative orientation helps distinguish elbow motion from movement of the upper arm. Calibration and simple thresholds turn the continuous signal into interpretable repetition events and flags.</p></div>
         <div class="method-grid"><article class="method-card"><h3>Relative orientation</h3><p>The upper-arm and forearm sensor orientations are combined to estimate motion across the elbow joint, then zeroed during a straight-arm calibration.</p><div class="formula">q<sub>rel</sub> = conj(q<sub>upper</sub>) ⊗ q<sub>forearm</sub></div></article><article class="method-card"><h3>Filtering & calibration</h3><p>A two-second gyroscope bias calibration precedes a 5 Hz low-pass filter. The prototype includes a tare function and continuous CSV recording.</p></article><article class="method-card"><h3>Repetition logic</h3><p>A repetition is counted when the angle passes the flexion threshold and returns to the extension threshold.</p><div class="formula">flexion &gt; 40° &nbsp;→&nbsp; return &lt; 30°</div></article><article class="method-card"><h3>Movement flags</h3><p>Reps peaking below 80° are marked partial. Reps averaging above 115°/s are marked rushed. The monitor also displays fatigue trends. Measurements include range of motion, tempo, rep speed, Euler angles, angular rate, and acceleration.</p></article></div>
-        <div class="challenge-list"><div class="challenge"><b>Validate absolute angle</b><span>Compare against a goniometer to establish ground-truth accuracy.</span></div><div class="challenge"><b>Require both sensors</b><span>A single forearm sensor can read low when the upper arm swings; the twin addresses this when both sensors are worn.</span></div></div>
       </div>
     </section>
     <div class="access">
