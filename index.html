@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A NYU Tandon biomedical engineering project exploring real-time elbow flexion monitoring and repetition counting with dual wearable IMUs.">
+  <title>Real-time Elbow Monitoring | NYU Tandon BME</title>
+  <style>
+    :root{--paper:#ffffff;--ink:#30232a;--muted:#796b73;--green:#a83c69;--lime:#f5c7dc;--line:#ead5df;--white:#ffffff;--orange:#d96088;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}a{color:inherit} .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center}.nav{display:flex;align-items:center;justify-content:flex-end;width:100%}.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:750;letter-spacing:.04em}.brand-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--lime);font-family:var(--serif);font-size:19px}.navlinks{display:flex;align-items:center;gap:8px;font-size:13px;color:#665760}.navlinks a{text-decoration:none;padding:9px 13px;border-radius:999px;transition:background .18s,color .18s}.navlinks a:hover{color:var(--green);background:#f9e5ee}.navcta,.button{background:var(--green);color:white!important;border-radius:5px;padding:11px 17px;text-decoration:none;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:transform .18s,background .18s}.navcta:hover,.button:hover{background:#84294f;transform:translateY(-1px)}
+    .hero{padding:86px 0 73px;display:grid;grid-template-columns:1.12fr .88fr;gap:50px;align-items:center}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);font-weight:750;letter-spacing:.13em;text-transform:uppercase;font-size:10px}.eyebrow:before{content:'';width:25px;height:1px;background:var(--orange)}h1{font:500 clamp(45px,6.4vw,78px)/.99 var(--serif);letter-spacing:-.045em;margin:24px 0 24px;max-width:720px}h1 em{font-weight:400;color:var(--green)}.hero-copy{font-size:17px;color:#53615d;max-width:540px;line-height:1.7}.actions{display:flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap}.button.secondary{background:transparent;color:var(--green)!important;border:1px solid #d9a9bd}.button.secondary:hover{background:#f9e5ee}.arrow{font-size:17px;line-height:10px}.affiliation{font-size:12px;color:var(--muted);margin-top:31px}.affiliation b{color:var(--ink);font-weight:650}
+    .visual{background:var(--green);min-height:440px;position:relative;border-radius:4px;overflow:hidden;padding:23px;color:white}.visual:after{content:'';position:absolute;width:310px;height:310px;border:1px solid rgba(217,239,120,.21);border-radius:50%;right:-65px;top:40px;box-shadow:0 0 0 38px rgba(217,239,120,.035),0 0 0 78px rgba(217,239,120,.035)}.visual-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;position:relative;z-index:2;font-weight:750}.diagram{position:absolute;inset:65px 0 60px;display:grid;place-items:center}.diagram svg{width:100%;height:100%;position:relative;z-index:1;overflow:visible}.visual-foot{position:absolute;z-index:2;bottom:17px;left:23px;right:23px;display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#61233d}.visual-foot span{background:#fff6fa;border-radius:999px;padding:5px 9px;font-weight:700}.sensor-tag{fill:#61233d;font:800 13px var(--sans);letter-spacing:.06em}.diagram-note{fill:#61233d;font:700 13px var(--sans)}
+    .hardware-callout{display:flex;align-items:center;gap:20px;padding:16px 20px;margin:0 0 25px;border:1px solid var(--line);background:#fff;border-radius:5px}.hardware-callout img{width:125px;height:145px;object-fit:contain;background:#fff;border-radius:4px}.hardware-copy{flex:1}.hardware-copy .kicker{margin:0 0 4px}.hardware-copy strong{display:block;font:500 19px var(--serif)}.hardware-copy p{font-size:12px;color:var(--muted);margin:3px 0 0}
+    .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0}.strip div{padding:4px 22px;border-right:1px solid var(--line);font-size:12px;color:var(--muted)}.strip div:first-child{padding-left:0}.strip div:last-child{border:0}.strip strong{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+    section{padding:94px 0}.section-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start;margin-bottom:42px}.kicker{font-size:10px;color:var(--green);font-weight:750;letter-spacing:.14em;text-transform:uppercase;margin:5px 0}h2{font:500 clamp(34px,4.4vw,52px)/1.07 var(--serif);letter-spacing:-.035em;margin:0}.section-intro{color:#5e6a66;max-width:545px;font-size:15px;padding-top:4px}.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.step{padding:24px 28px 0 0}.step+.step{padding-left:28px;border-left:1px solid var(--line)}.step-number{font:italic 21px var(--serif);color:var(--orange);margin-bottom:22px}.step h3{font:500 24px var(--serif);margin:0 0 10px}.step p{font-size:13px;color:var(--muted);margin:0;max-width:290px}.step-icon{width:42px;height:42px;border:1px solid #b8c4b9;border-radius:50%;display:grid;place-items:center;color:var(--green);margin-bottom:18px}
+    .project-band{background:#f9e5ee;padding:75px 0}.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.project-grid p{color:#5e6a66;font-size:15px}.detail-list{border-top:1px solid #cdd5ca}.detail{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #cdd5ca;font-size:13px}.detail span:last-child{color:var(--muted);text-align:right}
+    .team{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}.team-copy p{color:var(--muted);font-size:14px;max-width:340px}.people{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.person{background:var(--white);border:1px solid var(--line);padding:22px 18px;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}.person strong{font-size:13px}.person span{font-size:11px;color:var(--muted)}
+    .access{padding:64px 0 85px}.access-card{background:var(--green);color:white;padding:44px 48px;display:flex;justify-content:space-between;align-items:center;gap:35px;border-radius:4px}.access-card h2{font-size:40px;max-width:480px}.access-card p{color:#d4dfd5;font-size:14px;max-width:480px;margin-bottom:0}.access .button{background:var(--lime);color:var(--ink)!important;white-space:nowrap}.access .button:hover{background:#e7f6a2}footer{padding:22px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.footer-inner{display:flex;justify-content:space-between;gap:20px}.footer-inner a{text-decoration:none}.footer-inner a:hover{text-decoration:underline}
+    @media(max-width:760px){.wrap{width:min(100% - 34px,600px)}header{height:auto;min-height:66px}.navlinks{gap:2px;flex-wrap:wrap;justify-content:center;padding:8px 0}.navlinks a:not(.navcta){display:inline-flex;padding:7px 9px;font-size:11px}.navcta{padding:9px 12px}.hero{grid-template-columns:1fr;gap:34px;padding:58px 0 48px}.hero-copy{font-size:15px}.visual{min-height:380px}.hardware-callout{align-items:flex-start;gap:12px;padding:13px}.hardware-callout img{width:100px;height:116px}.strip{grid-template-columns:1fr;gap:0}.strip div,.strip div:first-child{padding:12px 0;border-right:0;border-bottom:1px solid var(--line)}.strip div:last-child{border-bottom:0}.section-head,.project-grid,.team{grid-template-columns:1fr;gap:20px}section{padding:68px 0}.steps{grid-template-columns:1fr}.step,.step+.step{border-left:0;padding:22px 0;border-bottom:1px solid var(--line)}.step-number{margin-bottom:12px}.project-band{padding:58px 0}.people{grid-template-columns:1fr}.person{min-height:112px}.access-card{padding:30px 24px;display:block}.access-card h2{font-size:34px}.access-card .button{margin-top:24px}.footer-inner{flex-direction:column}.section-intro{font-size:14px}}
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}.gallery figure{margin:0;background:var(--white);border:1px solid var(--line);padding:10px}.gallery img{display:block;width:100%;height:auto;background:#fff}.gallery figcaption{padding:12px 8px 8px;font-size:12px;color:var(--muted)}.gallery figcaption strong{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}.metric{background:var(--white);padding:20px}.metric strong{display:block;font:500 32px/1.1 var(--serif);color:var(--green);letter-spacing:-.03em}.metric span{display:block;color:var(--muted);font-size:11px;margin-top:7px}.table-wrap{overflow-x:auto;margin-top:26px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;background:var(--white)}th{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}th,td{padding:14px 16px;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}.method-card{background:var(--white);border:1px solid var(--line);padding:23px}.method-card h3{font:500 22px var(--serif);margin:0 0 10px}.method-card p{font-size:13px;color:var(--muted);margin:0}.formula{font:15px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);background:#fff0f6;padding:12px 14px;margin:13px 0;overflow-x:auto}.caveat{border-left:3px solid var(--orange);padding:2px 0 2px 18px;color:#5e6a66;font-size:13px;margin-top:27px}.challenge-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.challenge{border-top:1px solid var(--line);padding:17px 8px 0 0}.challenge b{display:block;font:500 20px var(--serif);margin-bottom:7px}.challenge span{font-size:12px;color:var(--muted)}
+    @media(max-width:760px){.gallery{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.method-grid,.challenge-list{grid-template-columns:1fr}.table-wrap table{min-width:560px}}
+    .back-to-top{position:fixed;right:24px;bottom:24px;z-index:10;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-size:12px;font-weight:750;box-shadow:0 5px 18px rgba(75,28,49,.2);transition:transform .18s,background .18s}.back-to-top:hover{background:#84294f;transform:translateY(-2px)}
+    @media(max-width:760px){.back-to-top{right:14px;bottom:14px;padding:11px 14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      
+      <div class="navlinks"><a href="#approach">Approach</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#methods">Methods</a><a href="#team">Team</a><a class="navcta" href="https://github.com/vidhiiijainn/IMU_Rehab_Monitor" target="_blank" rel="noreferrer">Explore the repository <span class="arrow">↗</span></a></div>
+    </nav>
+  </header>
+  <main id="top">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">Real-time Elbow Flexion Monitoring and Repetition Counting Using Dual Wearable IMUs</div>
+          <h1 id="hero-title">Making movement <em>measurable.</em></h1>
+          <p class="hero-copy">Jenny Capretta, Trinity Dort, and Vidhi Lalith Jain are NYU Tandon biomedical engineering master’s students developing a dual wearable IMU system for real-time elbow flexion monitoring and repetition counting.</p>
+          <div class="actions"><a class="button" href="https://github.com/vidhiiijainn/IMU_Rehab_Monitor" target="_blank" rel="noreferrer">View the project on GitHub <span class="arrow">↗</span></a><a class="button secondary" href="#approach">How it works <span class="arrow">↓</span></a></div>
+          <div class="affiliation"><b>Department of Biomedical Engineering</b> · NYU Tandon School of Engineering</div>
+        </div>
+        <div class="visual" role="img" aria-label="Illustration of two wearable motion sensors tracking elbow movement">
+          <div class="visual-label">Dual IMU sensor placement</div>
+          <div class="diagram">
+            <svg viewBox="0 0 460 330" aria-hidden="true">
+              <defs><linearGradient id="arm" x1="0" x2="1"><stop stop-color="#f0b8a8"/><stop offset="1" stop-color="#ffd5c8"/></linearGradient></defs>
+              <rect x="8" y="8" width="444" height="296" rx="13" fill="#fff6fa"/>
+              <circle cx="276" cy="163" r="116" fill="none" stroke="#d96088" stroke-opacity=".25" stroke-width="1" stroke-dasharray="4 7"/>
+              <path d="M101 68 C153 92 193 120 242 159" fill="none" stroke="#a83c69" stroke-width="37" stroke-linecap="round"/><path d="M101 68 C153 92 193 120 242 159" fill="none" stroke="url(#arm)" stroke-width="29" stroke-linecap="round"/>
+              <path d="M242 159 C288 193 328 227 379 264" fill="none" stroke="#a83c69" stroke-width="34" stroke-linecap="round"/><path d="M242 159 C288 193 328 227 379 264" fill="none" stroke="url(#arm)" stroke-width="26" stroke-linecap="round"/>
+              <circle cx="242" cy="159" r="18" fill="#a83c69" stroke="#fff6fa" stroke-width="5"/>
+              <g transform="translate(145 100) rotate(34)"><rect x="-22" y="-16" width="44" height="32" rx="7" fill="#a83c69" stroke="#fff6fa" stroke-width="3"/><circle r="5" fill="#ffd5e5"/></g>
+              <g transform="translate(328 222) rotate(36)"><rect x="-22" y="-16" width="44" height="32" rx="7" fill="#a83c69" stroke="#fff6fa" stroke-width="3"/><circle r="5" fill="#ffd5e5"/></g>
+              <path d="M145 57 L145 78" fill="none" stroke="#a83c69" stroke-width="2"/>
+              <path d="M337 214 L349 194" fill="none" stroke="#a83c69" stroke-width="2"/>
+              <text class="sensor-tag" x="106" y="29">SENSOR B</text><text class="sensor-tag" x="98" y="46">UPPER ARM</text><text class="sensor-tag" x="350" y="174">SENSOR A</text><text class="sensor-tag" x="350" y="192">FOREARM</text>
+              <path d="M244 132 A36 36 0 0 1 273 149" fill="none" stroke="#d96088" stroke-width="3"/>
+              <text class="diagram-note" x="274" y="127">ELBOW FLEXION</text>
+            </svg>
+          </div>
+          <div class="visual-foot"><span>Sensor B · Upper arm</span><span>Sensor A · Forearm</span></div>
+        </div>
+      </section>
+      <div class="hardware-callout" id="hardware">
+        <img src="assets/im948-sensor-mock.png" alt="Clearer project mockup of the IM948 Bluetooth and serial IMU sensor module" loading="lazy">
+        <div class="hardware-copy"><div class="kicker">Hardware Used</div><strong>IM948 Bluetooth / Serial IMU Module</strong><p>Clear mockup of the Inertial Measurement Unit used for wearable motion sensing in this project.</p></div>
+      </div>
+      <div class="strip" aria-label="Project highlights"><div><strong>Real time</strong>Continuous motion monitoring</div><div><strong>Dual wearable IMUs</strong>Two sensor locations around the elbow</div><div><strong>Repetition counting</strong>Movement translated into trackable repetitions</div></div>
+    </div>
+    <section id="team">
+      <div class="wrap team">
+        <div class="team-copy"><div class="kicker">The team</div><h2>The Team</h2><p>We are master’s students in the Department of Biomedical Engineering at the NYU Tandon School of Engineering.</p></div>
+        <div class="people"><div class="person"><strong>Jenny Capretta</strong><span>Master’s student · biomedical engineering</span></div><div class="person"><strong>Trinity Dort</strong><span>Master’s student · biomedical engineering</span></div><div class="person"><strong>Vidhi Lalith Jain</strong><span>Master’s student · biomedical engineering</span></div></div>
+      </div>
+    </section>
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">The approach</div><h2>From motion to meaningful feedback.</h2></div><p class="section-intro">Developed for Intelligent Healthcare Systems and Technologies, this project explores a Python-based coaching application for elbow-curl rehabilitation. Two IM948 inertial measurement units (IMUs) capture upper-arm and forearm motion; the app tracks elbow flexion, counts repetitions, measures range of motion and tempo, and presents a live digital twin. The interface is being designed with rehabilitation clinicians in mind.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-icon" aria-hidden="true">⌁</div><div class="step-number">01</div><h3>Sense</h3><p>Two wearable IMUs capture motion from the forearm and upper arm.</p></article>
+          <article class="step"><div class="step-icon" aria-hidden="true">∿</div><div class="step-number">02</div><h3>Track</h3><p>Live elbow movement is followed by a digital twin and sensor plots.</p></article>
+          <article class="step"><div class="step-icon" aria-hidden="true">↻</div><div class="step-number">03</div><h3>Count</h3><p>Repetitions are detected and classified, including partial and rushed reps.</p></article>
+          <article class="step"><div class="step-icon" aria-hidden="true">⌖</div><div class="step-number">04</div><h3>Measure</h3><p>Range of motion, tempo, partial-rep status, repetition speed, Euler angles, angular rate, and acceleration are monitored.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="results" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">System Performance</div><h2>Real-time monitoring, from sensor stream to feedback.</h2></div><p class="section-intro">The system reads two IM948 sensors, tracks elbow movement, counts repetitions, and presents feedback through a live dashboard and digital twin.</p></div>
+        <div class="metrics"><div class="metric"><strong>100 Hz</strong><span>Sensor decoding rate</span></div><div class="metric"><strong>41 / 41</strong><span>Repetitions detected in offline testing</span></div><div class="metric"><strong>10 / 10</strong><span>Repetitions counted in a live two-sensor test</span></div><div class="metric"><strong>91.1°</strong><span>Measured on a 90° angle check</span></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Trial</th><th>Reps performed</th><th>Reps detected</th><th>Flags reported</th></tr></thead><tbody><tr><td>Normal curls</td><td>10</td><td>10</td><td>1 partial</td></tr><tr><td>Slow curls</td><td>10</td><td>10</td><td>None</td></tr><tr><td>Partial curls</td><td>10</td><td>10</td><td>10 partial</td></tr><tr><td>Fast curls</td><td>11</td><td>11</td><td>11 rushed</td></tr><tr><td>Digital twin · Test 2</td><td>10</td><td>10</td><td>None</td></tr></tbody></table></div>
+        <p class="caveat">These are preliminary engineering tests, not clinical validation. The digital twin measured a peak elbow angle of 134° ± 2° in one two-sensor test. Absolute accuracy remains unknown because the current system has not yet been checked against a goniometer.</p>
+      </div>
+    </section>
+    <section id="gallery" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">In the lab</div><h2>Prototype interface and test recordings.</h2></div><p class="section-intro">A look at the sensor traces used to distinguish curl sets, alongside the dashboard prototype with live sensor plots, repetition feedback, and the digital twin.</p></div>
+        <div class="gallery">
+          <figure><img src="assets/curl-trials.png" alt="Elbow angle traces for normal, partial, and fast curl sets, with thresholds for repetition start, finish, and partial range of motion" loading="lazy"><figcaption><strong>Elbow curl trials</strong>Sensor A angle traces at a 5 Hz low-pass cutoff. Hollow markers indicate partial repetitions.</figcaption></figure>
+          <figure><img src="assets/live-dashboard.jpg" alt="Live rehabilitation monitoring dashboard showing two IMU sensor plots, a digital twin, repetition count, and motion feedback" loading="lazy"><figcaption><strong>Live dashboard and digital twin</strong>Prototype interface displaying sensor signals, mirrored movement, repetition count, and per-set feedback.</figcaption></figure>
+          <figure><img src="assets/dashboard-replay.png" alt="Replay dashboard showing two sensor angle, angular-rate, and acceleration plots with a repetition counter" loading="lazy"><figcaption><strong>Replay and signal monitoring</strong>Recorded sensor data with synchronized plots, repetition counter, range-of-motion chart, and set feedback.</figcaption></figure>
+          <figure><img src="assets/digital-twin-demo.png" alt="Digital twin demonstration showing the elbow flexion angle, completed repetition count, and movement threshold controls" loading="lazy"><figcaption><strong>Digital twin demonstration</strong>Mirrored elbow movement with live angle and repetition feedback.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section id="methods" style="background:#fcebf2;padding:75px 0">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Signal processing</div><h2>How the elbow angle is estimated.</h2></div><p class="section-intro">Using relative orientation helps distinguish elbow motion from movement of the upper arm. Calibration and simple thresholds turn the continuous signal into interpretable repetition events and flags.</p></div>
+        <div class="method-grid"><article class="method-card"><h3>Relative orientation</h3><p>The upper-arm and forearm sensor orientations are combined to estimate motion across the elbow joint, then zeroed during a straight-arm calibration.</p><div class="formula">q<sub>rel</sub> = conj(q<sub>upper</sub>) ⊗ q<sub>forearm</sub></div></article><article class="method-card"><h3>Filtering & calibration</h3><p>A two-second gyroscope bias calibration precedes a 5 Hz low-pass filter. The prototype includes a tare function and continuous CSV recording.</p></article><article class="method-card"><h3>Repetition logic</h3><p>A repetition is counted when the angle passes the flexion threshold and returns to the extension threshold.</p><div class="formula">flexion &gt; 40° &nbsp;→&nbsp; return &lt; 30°</div></article><article class="method-card"><h3>Movement flags</h3><p>Reps peaking below 80° are marked partial. Reps averaging above 115°/s are marked rushed. The monitor also displays fatigue trends. Measurements include range of motion, tempo, rep speed, Euler angles, angular rate, and acceleration.</p></article></div>
+        <div class="challenge-list"><div class="challenge"><b>Validate absolute angle</b><span>Compare against a goniometer to establish ground-truth accuracy.</span></div><div class="challenge"><b>Require both sensors</b><span>A single forearm sensor can read low when the upper arm swings; the twin addresses this when both sensors are worn.</span></div><div class="challenge"><b>Unify the interface</b><span>Integrate the digital twin and metric dashboard in one view instead of separate terminals.</span></div></div>
+      </div>
+    </section>
+    <div class="access">
+      <div class="wrap"><div class="access-card"><div><div class="kicker" style="color:var(--lime)">Open project</div><h2>Explore the code and project materials.</h2><p>Visit the GitHub repository for the code, setup instructions, documentation, and current app materials. This is an academic prototype under development, not a clinically validated medical device.</p></div><a class="button" href="https://github.com/vidhiiijainn/IMU_Rehab_Monitor" target="_blank" rel="noreferrer">Open GitHub repository <span class="arrow">↗</span></a></div></div>
+    </div>
+  </main>
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑ <span>Back to top</span></a>
+  <footer><div class="wrap footer-inner"><span>Real-Time Elbow Flexion Monitoring · NYU Tandon · Department of Biomedical Engineering</span><a href="https://github.com/vidhiiijainn/IMU_Rehab_Monitor" target="_blank" rel="noreferrer">GitHub repository ↗</a></div></footer>
+</body>
+</html>
